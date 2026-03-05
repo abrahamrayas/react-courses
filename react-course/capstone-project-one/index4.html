@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- REACT -->
+    <script src="https://unpkg.com/react@15.5.4/dist/react.js"></script>
+    <!-- REACT DOM Library -->
+    <script src="https://unpkg.com/react-dom@15.5.4/dist/react-dom.js"></script>
+    <!-- BABEL Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/6.25.0/babel.min.js"></script>
+    <!--    Font Awesome Library-->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+    <title>Friendly</title>
+</head>
+<body>
+<div id="app"></div>
+
+<script type="text/babel">
+    //Challenge - Use map method to pass props from person to the Friendly Component
+
+    function Friendly(props) {
+        var malePeopleItem = props.people.filter(function (person) {
+            return person.gender === 'male';
+        }).map(function (person) {
+            // assign styling to Friendly Component
+            var friendlyStyle = {
+                display: 'inline-block',
+                margin: 20,
+                height: 300,
+                width: 200,
+                padding: 0,
+                backgroundColor: "#FFF",
+                WebkitFilter: "drop-shadow(0px 0px 5px #555)",
+                filter: "drop-shadow(0px 0px 5px #555)"
+            };
+            // Return the exact same content but make sure JSX is rendering the right JavaScript object (person)
+            return <div style={friendlyStyle} key={person.id}>
+                <Avatar img={person.img}/>
+                <UserName name={person.name}/>
+                <GetConnected/>
+            </div>
+        });
+        var femalePeopleItem = props.people.filter(function (person) {
+            return person.gender === 'female';
+        }).map(function (person) {
+            // assign styling to Friendly Component
+            var friendlyStyle = {
+                display: 'inline-block',
+                margin: 20,
+                height: 300,
+                width: 200,
+                padding: 0,
+                backgroundColor: "#FFF",
+                WebkitFilter: "drop-shadow(0px 0px 5px #555)",
+                filter: "drop-shadow(0px 0px 5px #555)"
+            };
+            // Return the exact same content but make sure JSX is rendering the right JavaScript object (person)
+            return <div style={friendlyStyle} key={person.id}>
+                <Avatar img={person.img}/>
+                <UserName name={person.name}/>
+                <GetConnected/>
+            </div>
+        });
+        return (
+            <div>
+                <h1>Males</h1>
+                <div>{malePeopleItem}</div>
+                <hr/>
+                <h1>Females</h1>
+                <div>{femalePeopleItem}</div>
+                <hr/>
+            </div>
+        );
+    }
+
+    // Avatar Component
+    function Avatar(props) {
+        var avatarStyle = {
+            marginLeft: 27,
+            marginTop: 20,
+            with: 150,
+            height: 150,
+            borderRadius: "50%"
+        }
+        return(
+            <img src={props.img} alt="profile pic" style={avatarStyle}/>
+        );
+    }
+
+    // UserName Component
+    function UserName(props) {
+        var nameStyle = {
+            fontSize: 24,
+            textAlign: "center",
+            fontFamily: "Arial, Helvetica, sans-serif",
+            margin: 20
+        }
+        return(
+            <h1 style={nameStyle}>{props.name}</h1>
+        );
+    }
+
+    // GetConnected Complex Component
+    function GetConnected() {
+        var getConnectedStyle = {
+            marginLeft: 15
+        }
+        return(
+            <div style={getConnectedStyle}>
+                <Like/>
+                <Share/>
+                <Add/>
+            </div>
+        );
+    }
+
+    var iconStyle = {
+        margin: 20
+    }
+
+    // Like Component
+    function Like() {
+        return(
+            <i className="fa fa-thumbs-o-up" aria-hidden="true" style={iconStyle}></i>
+        );
+    }
+
+    // Share Component
+    function  Share() {
+        return(
+            <i className="fa fa-share" aria-hidden="true" style={iconStyle}></i>
+        );
+    }
+
+    // Add Component
+    function Add() {
+        return(
+            <i className="fa fa-users" aria-hidden="true" style={iconStyle}></i>
+        );
+    }
+
+    // IMAGE URLS TAKE FROM PEXELS.COM
+    // BECAUSE THEIR FREE IMAGES CHANGE
+    // MAKE SURE THE URL'S ARE VALID
+    // BY TESTING THEM OUT IN YOUR BROWSER
+
+    // Challenge - pass people array to the FriendLy component
+
+    var people = [
+        {id: 1, name: "Abraham", gender: "male", img: "https://media.licdn.com/dms/image/v2/C4E03AQEZTso0ALlahw/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1517630908444?e=2147483647&v=beta&t=1xe-ao1Z4qJO647UJWdshLoQBm6zocmXKS6Vwq5PYSk"},
+        {id: 2, name: "Israel", gender: "male", img:"https://media.licdn.com/dms/image/v2/C4E03AQEZTso0ALlahw/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1517630908444?e=2147483647&v=beta&t=1xe-ao1Z4qJO647UJWdshLoQBm6zocmXKS6Vwq5PYSk"},
+        {id: 3, name: "Rayas", gender: "female", img: "https://media.licdn.com/dms/image/v2/C4E03AQEZTso0ALlahw/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1517630908444?e=2147483647&v=beta&t=1xe-ao1Z4qJO647UJWdshLoQBm6zocmXKS6Vwq5PYSk"},
+        {id: 4, name: "Ramirez", gender: "female", img: "https://media.licdn.com/dms/image/v2/C4E03AQEZTso0ALlahw/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1517630908444?e=2147483647&v=beta&t=1xe-ao1Z4qJO647UJWdshLoQBm6zocmXKS6Vwq5PYSk"},
+        {id: 5, name: "Isabella", gender: "female", img: "https://media.licdn.com/dms/image/v2/C4E03AQEZTso0ALlahw/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1517630908444?e=2147483647&v=beta&t=1xe-ao1Z4qJO647UJWdshLoQBm6zocmXKS6Vwq5PYSk"},
+        {id: 6, name: "Ana", gender: "female", img:"https://media.licdn.com/dms/image/v2/C4E03AQEZTso0ALlahw/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1517630908444?e=2147483647&v=beta&t=1xe-ao1Z4qJO647UJWdshLoQBm6zocmXKS6Vwq5PYSk"},
+        {id: 7, name: "Rayas", gender: "male", img: "https://media.licdn.com/dms/image/v2/C4E03AQEZTso0ALlahw/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1517630908444?e=2147483647&v=beta&t=1xe-ao1Z4qJO647UJWdshLoQBm6zocmXKS6Vwq5PYSk"},
+        {id: 8, name: "Ramirez", gender: "male", img: "https://media.licdn.com/dms/image/v2/C4E03AQEZTso0ALlahw/profile-displayphoto-shrink_200_200/profile-displayphoto-shrink_200_200/0/1517630908444?e=2147483647&v=beta&t=1xe-ao1Z4qJO647UJWdshLoQBm6zocmXKS6Vwq5PYSk"},
+    ];
+
+    ReactDOM.render(
+        <Friendly people={people} />,
+        document.getElementById("app")
+    );
+</script>
+</body>
+</html>
